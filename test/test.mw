@@ -3,10 +3,10 @@ title: Welcome to Markwhen
 #Project1: #d336b1
 #welcome: orange
 
-group new group up here
+section new group up here
 January 6 2021: shit be happening yo
 
-endGroup
+endSection
 section Welcome #welcome
 now: This example timeline showcases some of markwhen's features.
 
@@ -18,7 +18,7 @@ If you want to make a new markwhen you should open a tab at the bottom or click 
 endSection
 
 section All Projects
-group Project 1 #Project1
+section Project 1 #Project1
 // Supports ISO8601
 2023-01/2023-03: Sub task #John
 2023-03/2023-06: Sub task 2 #Michelle
@@ -32,8 +32,8 @@ More info about sub task 2
 - [ ] This one is extra
 
 2023-07: Yearly planning
-endGroup
- group Project 2 #Project2
+endSection
+ section Project 2 #Project2
 2023-04/4 months: Larger sub task #Danielle
 
 // Supports American date formats
@@ -46,12 +46,12 @@ endGroup
 - [ ] so many checkboxes omg
 
 10/2023 - 2 months: Holiday season
-endGroup
+endSection
 
-group Project 5
+section Project 5
 01/2024: Project kickoff
 02/2024-04/2024: Other stuff
-endGroup
+endSection
 endSection
 
 2023-01-03 every other week for 1 year: Biweekly meeting
