@@ -1,16 +1,12 @@
-# @markwhen/mw
+# @markwhen/mw (deprecated)
 
-`mw` is the [markwhen](https://docs.markwhen.com) command line interface (CLI). You can use it to parse markwhen files and optionally render a view of it (timeline+gantt/calendar/resume).
+Use the **[desktop mw CLI](https://docs.markwhen.com/cli)** included with Ante Meridiem and Meridiem 1.0.38 or later. Open the Command Palette and run **Install 'mw' command in PATH**.
 
-All html output is self-contained; js and css are inlined and there are no external scripts.
-
-## Installation
-
-```sh
-npm i -g @markwhen/mw
-```
+[Migration guide](https://docs.markwhen.com/cli#migrating-from-npm) covers the new commands and flags. In particular, `-o` now sets the output file. Use `--view` to choose a visualization.
 
 ## Usage
+
+The following examples describe the legacy npm CLI for existing scripts.
 
 ### Output HTML
 
@@ -45,6 +41,17 @@ Render a calendar view:
 ```sh
 mw ThingsToDo.mw ThingsToDo-calendar.html
 # -> outputs ThingsToDo-calendar.html (calendar view - inferred from the filename)
+```
+
+### Theme an export in the legacy source build
+
+Use the same built-in themes and JSON files as Ante Meridiem. The default is
+Default Light. A custom theme with a single variant uses that variant.
+
+```sh
+mw project.mw -o timeline -d project.html --theme paper --light
+mw project.mw -o calendar -d calendar.html --theme nord --dark
+mw project.mw -o resume -d resume.html --theme ./my.theme.json
 ```
 
 ### Start a server and watch file

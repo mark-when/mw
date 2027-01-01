@@ -1,14 +1,29 @@
-import { cpSync } from "fs";
+import { cpSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { build } from "esbuild";
+import { resolveViewBundles } from "../antemeridiem/scripts/viewBundles.mjs";
 
-cpSync(
-  "node_modules/@markwhen/timeline/dist/index.html",
-  "view-templates/timeline.html"
+const require = createRequire(import.meta.url);
+const views = await resolveViewBundles(
+  ["timeline", "resume", "calendar"].map((id) => ({
+    id,
+    source: require.resolve(`@markwhen/${id}/dist/index.html`),
+  })),
 );
-cpSync(
-  "node_modules/@markwhen/resume/dist/index.html",
-  "view-templates/resume.html"
-);
-cpSync(
-  "node_modules/@markwhen/calendar/dist/index.html",
-  "view-templates/calendar.html"
-);
+for (const { id, source } of views) {
+  cpSync(source, `view-templates/${id}.html`);
+}
+
+// Ship the shared resolver and view client inside the CLI. The published
+// executable must not depend on sibling checkouts or a browser host.
+const { dependencies } = JSON.parse(readFileSync("package.json", "utf8"));
+await build({
+  entryPoints: ["src/index.ts", "src/theme.ts", "src/bootstrap.ts", "src/watchProtocol.ts"],
+  outdir: "lib",
+  bundle: true,
+  platform: "node",
+  format: "esm",
+  target: "es2020",
+  external: Object.keys(dependencies),
+  sourcemap: true,
+});

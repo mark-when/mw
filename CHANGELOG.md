@@ -1,3 +1,7 @@
+## Unreleased
+
+- Deprecated the standalone `@markwhen/mw` package. See the [desktop CLI migration guide](https://docs.markwhen.com/cli#migrating-from-npm).
+
 ## 1.2.4
 - Bump parser and calendar
 
